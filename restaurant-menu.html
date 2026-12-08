@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saffron &amp; Smoke — Wood-Fired Kitchen</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--ink:#292524;--muted:#78716c;--accent:#c2410c;--accent2:#f59e0b;--bg:#fffbeb;--card:#fff;--line:#fde68a}
+  body{font-family:'Segoe UI',system-ui,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+  header{background:#1c1917;color:#fafaf9}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+  .logo{font-size:22px;font-weight:800}
+  .logo span{color:var(--accent2)}
+  .navlinks{display:flex;gap:26px;align-items:center}
+  .navlinks a{font-size:14px;color:#d6d3d1}
+  .navlinks a:hover{color:#fff}
+  .btn{display:inline-block;background:var(--accent);color:#fff;padding:11px 24px;border-radius:10px;font-weight:600;border:0;cursor:pointer;font-size:15px}
+  .btn:hover{background:#9a3412}
+  .hero{padding:80px 0 64px;text-align:center;background:linear-gradient(180deg,#451a03,#1c1917);color:#fafaf9}
+  .hero .badge{display:inline-block;background:#78350f;color:#fde68a;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:18px}
+  .hero h1{font-size:clamp(34px,5.4vw,58px);line-height:1.1}
+  .hero p{color:#d6d3d1;max-width:560px;margin:16px auto 28px;font-size:18px}
+  .hero .cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn.light{background:#fff;color:#1c1917}
+  .btn.light:hover{background:#f5f5f4}
+  .hours{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px;font-size:14px;color:#d6d3d1}
+  .hours b{color:#fff}
+  section{padding:64px 0}
+  h2{font-size:clamp(26px,3.4vw,34px);text-align:center}
+  .sub{text-align:center;color:var(--muted);max-width:520px;margin:10px auto 36px}
+  .tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:30px}
+  .tabs button{padding:10px 22px;border-radius:999px;border:1px solid #e7e5e4;background:#fff;cursor:pointer;font-size:14px;font-weight:600;color:var(--muted)}
+  .tabs button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .menu{max-width:760px;margin:0 auto}
+  .dish{display:none;padding:18px 0;border-bottom:1px dashed #e7e5e4}
+  .dish.show{display:block}
+  .dish .top{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+  .dish h3{font-size:18px}
+  .dish .price{font-weight:800;color:var(--accent);white-space:nowrap}
+  .dish p{color:var(--muted);font-size:15px;margin-top:4px}
+  .dish .tag{display:inline-block;background:#fef3c7;color:#92400e;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;margin-left:8px;vertical-align:middle}
+  .why{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:var(--card);border:1px solid #f5f5f4;border-radius:14px;padding:26px;box-shadow:0 4px 20px rgba(0,0,0,.04)}
+  .card h3{margin-bottom:8px}
+  .card p{color:var(--muted);font-size:15px}
+  .book{background:#fff;border:1px solid #f5f5f4;border-radius:20px;box-shadow:0 12px 40px rgba(0,0,0,.08);padding:44px 34px;max-width:680px;margin:0 auto}
+  .book form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+  .book label{font-size:13px;font-weight:700;color:var(--muted);display:block;margin-bottom:5px}
+  .book input,.book select{width:100%;padding:12px 14px;border:1px solid #e7e5e4;border-radius:10px;font-size:15px;font-family:inherit;background:#fff}
+  .book .full{grid-column:1/-1}
+  .msg{grid-column:1/-1;font-weight:600;min-height:22px;text-align:center}
+  footer{background:#1c1917;color:#a8a29e;text-align:center;padding:28px 0;font-size:14px}
+  @media(max-width:760px){.why{grid-template-columns:1fr}.book form{grid-template-columns:1fr}.navlinks a:not(.btn){display:none}section{padding:46px 0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#">Saffron <span>&amp;</span> Smoke</a>
+      <div class="navlinks">
+        <a href="#menu">Menu</a>
+        <a href="#why">Why us</a>
+        <a href="#book">Book a table</a>
+        <a class="btn" href="#book">Reserve</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="badge">Wood-fired kitchen · Est. 2016</span>
+    <h1>Slow fire.<br>Bold flavour.</h1>
+    <p>Everything on our menu passes through oak fire first — from the morning bread to the last dessert of the night.</p>
+    <div class="cta-row">
+      <a class="btn" href="#menu">See the menu</a>
+      <a class="btn light" href="#book">Book a table</a>
+    </div>
+    <div class="hours">
+      <span><b>Tue–Thu</b> 12:00 – 22:00</span>
+      <span><b>Fri–Sat</b> 12:00 – 23:30</span>
+      <span><b>Sun</b> 12:00 – 21:00</span>
+      <span><b>Mon</b> Closed</span>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <h2>The menu</h2>
+    <p class="sub">Seasonal dishes, cooked over oak fire. Ask your server about today's specials.</p>
+    <div class="tabs" role="group" aria-label="Menu categories">
+      <button class="active" data-cat="starters">Starters</button>
+      <button data-cat="mains">Mains</button>
+      <button data-cat="desserts">Desserts</button>
+      <button data-cat="drinks">Drinks</button>
+    </div>
+    <div class="menu" id="menuList">
+      <div class="dish show" data-cat="starters"><div class="top"><h3>Charred Sourdough &amp; Smoked Butter <span class="tag">House favourite</span></h3><span class="price">$9</span></div><p>Oak-fired sourdough, butter smoked in-house, flaky sea salt.</p></div>
+      <div class="dish show" data-cat="starters"><div class="top"><h3>Roasted Beetroot &amp; Whipped Feta</h3><span class="price">$12</span></div><p>Fire-roasted beetroot, whipped feta, pistachio crumble, herb oil.</p></div>
+      <div class="dish show" data-cat="starters"><div class="top"><h3>Smoked Chicken Wings</h3><span class="price">$13</span></div><p>Slow-smoked wings, chilli honey glaze, pickled celery.</p></div>
+      <div class="dish" data-cat="mains"><div class="top"><h3>Fire-Grilled Ribeye <span class="tag">Signature</span></h3><span class="price">$34</span></div><p>28-day aged ribeye, oak fire, bone-marrow butter, watercress.</p></div>
+      <div class="dish" data-cat="mains"><div class="top"><h3>Whole Branzino al Forno</h3><span class="price">$29</span></div><p>Whole fish, lemon, fennel and green olive salsa.</p></div>
+      <div class="dish" data-cat="mains"><div class="top"><h3>Smoked Aubergine &amp; Lentils</h3><span class="price">$21</span></div><p>Fire-roasted aubergine, spiced lentils, tahini, herb salad. Plant-based.</p></div>
+      <div class="dish" data-cat="mains"><div class="top"><h3>Wood-Fired Flatbread — Mushroom</h3><span class="price">$17</span></div><p>Wild mushrooms, taleggio, thyme, truffle oil.</p></div>
+      <div class="dish" data-cat="desserts"><div class="top"><h3>Burnt Basque Cheesecake</h3><span class="price">$11</span></div><p>Caramelised top, molten centre, macerated cherries.</p></div>
+      <div class="dish" data-cat="desserts"><div class="top"><h3>Smoked Chocolate Mousse</h3><span class="price">$10</span></div><p>Dark chocolate, a whisper of smoke, olive oil, sea salt.</p></div>
+      <div class="dish" data-cat="drinks"><div class="top"><h3>Smoked Old Fashioned</h3><span class="price">$14</span></div><p>Bourbon, demerara, bitters, applewood smoke.</p></div>
+      <div class="dish" data-cat="drinks"><div class="top"><h3>House Lemonade — Blood Orange</h3><span class="price">$7</span></div><p>Freshly pressed daily, blood orange, soda, mint.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="why" style="background:#fff">
+  <div class="wrap">
+    <h2>Why people come back</h2>
+    <p class="sub">Three things we never compromise on.</p>
+    <div class="why">
+      <div class="card"><h3>Real fire, real flavour</h3><p>No gas, no shortcuts. Every dish touches oak fire before it reaches your table.</p></div>
+      <div class="card"><h3>Seasonal, always</h3><p>The menu changes with the market. If it is not in season, it is not on the plate.</p></div>
+      <div class="card"><h3>Room for everyone</h3><p>Plant-based dishes are cooked with the same care as the ribeye — never an afterthought.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap">
+    <div class="book">
+      <h2>Book a table</h2>
+      <p class="sub">Tables for up to 8 guests. For larger parties, call us directly.</p>
+      <form id="bookForm" novalidate>
+        <div><label for="name">Name</label><input type="text" id="name" placeholder="Your full name"></div>
+        <div><label for="phone">Phone</label><input type="tel" id="phone" placeholder="+1 555 000 1234"></div>
+        <div><label for="date">Date</label><input type="date" id="date"></div>
+        <div><label for="time">Time</label>
+          <select id="time">
+            <option value="">Choose a time</option>
+            <option>12:00</option><option>13:00</option><option>18:00</option>
+            <option>19:00</option><option>20:00</option><option>21:00</option>
+          </select>
+        </div>
+        <div class="full"><label for="guests">Guests</label>
+          <select id="guests">
+            <option value="">How many guests?</option>
+            <option>1 guest</option><option>2 guests</option><option>3 guests</option>
+            <option>4 guests</option><option>5 guests</option><option>6 guests</option>
+            <option>7 guests</option><option>8 guests</option>
+          </select>
+        </div>
+        <button class="btn full" type="submit">Request booking</button>
+        <div class="msg" id="formMsg" role="status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Saffron &amp; Smoke · 14 Ember Lane · (555) 014-2016 · hello@saffronandsmoke.example</footer>
+
+<script>
+  // Menu tabs
+  var tabs = document.querySelectorAll('.tabs button');
+  var dishes = document.querySelectorAll('#menuList .dish');
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      tabs.forEach(function (t) { t.classList.remove('active'); });
+      tab.classList.add('active');
+      var cat = tab.getAttribute('data-cat');
+      dishes.forEach(function (d) {
+        d.classList.toggle('show', d.getAttribute('data-cat') === cat);
+      });
+    });
+  });
+
+  // Booking form validation
+  document.getElementById('bookForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('name').value.trim();
+    var phone = document.getElementById('phone').value.trim();
+    var date = document.getElementById('date').value;
+    var time = document.getElementById('time').value;
+    var guests = document.getElementById('guests').value;
+    var msg = document.getElementById('formMsg');
+    if (name.length < 2) { msg.textContent = 'Please enter your name.'; msg.style.color = '#b91c1c'; return; }
+    if (phone.replace(/\D/g, '').length < 7) { msg.textContent = 'Please enter a valid phone number.'; msg.style.color = '#b91c1c'; return; }
+    if (!date) { msg.textContent = 'Please choose a date.'; msg.style.color = '#b91c1c'; return; }
+    var chosen = new Date(date + 'T00:00:00');
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    if (chosen < today) { msg.textContent = 'Please choose a date in the future.'; msg.style.color = '#b91c1c'; return; }
+    if (!time) { msg.textContent = 'Please choose a time.'; msg.style.color = '#b91c1c'; return; }
+    if (!guests) { msg.textContent = 'Please choose how many guests.'; msg.style.color = '#b91c1c'; return; }
+    msg.textContent = 'Thank you, ' + name + '! Your table for ' + guests + ' on ' + date + ' at ' + time + ' is requested — we will confirm by phone shortly.';
+    msg.style.color = '#15803d';
+    document.getElementById('bookForm').reset();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maya Chen — Photographer &amp; Visual Storyteller</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--ink:#1c1917;--muted:#78716c;--accent:#b45309;--bg:#fafaf9;--card:#ffffff;--line:#e7e5e4}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header{border-bottom:1px solid var(--line);background:#fff}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+  .logo{font-size:22px;font-weight:700;letter-spacing:.5px}
+  .logo span{color:var(--accent)}
+  .navlinks{display:flex;gap:26px}
+  .navlinks a{font-family:Arial,sans-serif;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .navlinks a:hover{color:var(--ink)}
+  .hero{padding:72px 0 48px;text-align:center}
+  .hero .portrait{width:150px;height:150px;border-radius:50%;margin:0 auto 24px;background:linear-gradient(135deg,#f59e0b,#b45309 55%,#78350f);display:flex;align-items:center;justify-content:center;color:#fff;font-size:54px;font-family:Georgia,serif}
+  .hero h1{font-size:clamp(30px,4.6vw,48px);line-height:1.15}
+  .hero p{color:var(--muted);max-width:560px;margin:16px auto 0;font-family:Arial,sans-serif}
+  .filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:12px 0 28px}
+  .filters button{font-family:Arial,sans-serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--muted)}
+  .filters button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .shot{border-radius:14px;overflow:hidden;position:relative;aspect-ratio:4/3;display:flex;align-items:flex-end}
+  .shot .label{position:relative;z-index:2;color:#fff;padding:16px;font-family:Arial,sans-serif}
+  .shot .label b{display:block;font-size:16px}
+  .shot .label span{font-size:13px;opacity:.85}
+  .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.65))}
+  .g1{background:linear-gradient(135deg,#fde68a,#f59e0b)}
+  .g2{background:linear-gradient(135deg,#bae6fd,#0369a1)}
+  .g3{background:linear-gradient(135deg,#fbcfe8,#be185d)}
+  .g4{background:linear-gradient(135deg,#bbf7d0,#15803d)}
+  .g5{background:linear-gradient(135deg,#ddd6fe,#6d28d9)}
+  .g6{background:linear-gradient(135deg,#fed7aa,#c2410c)}
+  .g7{background:linear-gradient(135deg,#a5f3fc,#0e7490)}
+  .g8{background:linear-gradient(135deg,#fecaca,#b91c1c)}
+  .g9{background:linear-gradient(135deg,#e7e5e4,#57534e)}
+  section{padding:64px 0}
+  h2{font-size:clamp(26px,3.2vw,34px);text-align:center;margin-bottom:8px}
+  .sub{text-align:center;color:var(--muted);font-family:Arial,sans-serif;max-width:560px;margin:0 auto 36px}
+  .about{display:grid;grid-template-columns:1fr 1.6fr;gap:40px;align-items:center;max-width:880px;margin:0 auto}
+  .about .frame{aspect-ratio:4/5;border-radius:16px;background:linear-gradient(160deg,#f59e0b,#78350f);display:flex;align-items:center;justify-content:center;color:#fff;font-size:72px}
+  .about p{color:var(--muted);font-family:Arial,sans-serif;margin-bottom:14px}
+  .about p b{color:var(--ink)}
+  .stats{display:flex;gap:32px;margin-top:20px;font-family:Arial,sans-serif}
+  .stats b{display:block;font-size:26px}
+  .stats span{color:var(--muted);font-size:13px}
+  .contact{background:var(--ink);color:#fafaf9;border-radius:20px;padding:56px 30px;text-align:center}
+  .contact h2{color:#fff}
+  .contact p{opacity:.8;font-family:Arial,sans-serif;margin:10px auto 28px;max-width:480px}
+  .contact form{display:flex;gap:10px;max-width:560px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+  .contact input,.contact textarea{flex:1;min-width:220px;padding:13px 16px;border-radius:10px;border:1px solid #44403c;background:#292524;color:#fafaf9;font-size:15px;font-family:Arial,sans-serif}
+  .contact textarea{flex-basis:100%;min-height:90px;resize:vertical}
+  .btn{display:inline-block;background:var(--accent);color:#fff;padding:13px 28px;border-radius:10px;font-weight:600;border:0;cursor:pointer;font-size:15px;font-family:Arial,sans-serif}
+  .btn:hover{background:#92400e}
+  .msg{margin-top:14px;font-family:Arial,sans-serif;font-weight:600;min-height:22px}
+  footer{padding:28px 0;color:var(--muted);font-size:14px;text-align:center;font-family:Arial,sans-serif}
+  @media(max-width:760px){.gallery{grid-template-columns:1fr 1fr}.about{grid-template-columns:1fr}.navlinks a:not(:last-child){display:none}section{padding:44px 0}}
+  @media(max-width:480px){.gallery{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#">Maya<span>Chen</span></a>
+      <div class="navlinks">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="portrait" aria-hidden="true">M</div>
+    <h1>Maya Chen</h1>
+    <p>Photographer &amp; visual storyteller. Weddings, portraits and editorial work — honest light, real moments, no stiff poses.</p>
+  </div>
+</section>
+
+<section id="work" style="padding-top:0">
+  <div class="wrap">
+    <div class="filters" role="group" aria-label="Filter gallery">
+      <button class="active" data-filter="all">All work</button>
+      <button data-filter="wedding">Weddings</button>
+      <button data-filter="portrait">Portraits</button>
+      <button data-filter="travel">Travel</button>
+    </div>
+    <div class="gallery" id="gallery">
+      <div class="shot g1" data-cat="wedding"><div class="label"><b>Golden Hour Vows</b><span>Wedding · California</span></div></div>
+      <div class="shot g2" data-cat="travel"><div class="label"><b>Coastline Morning</b><span>Travel · Big Sur</span></div></div>
+      <div class="shot g3" data-cat="portrait"><div class="label"><b>Studio in Pink</b><span>Portrait · Editorial</span></div></div>
+      <div class="shot g4" data-cat="travel"><div class="label"><b>Forest Light</b><span>Travel · Oregon</span></div></div>
+      <div class="shot g5" data-cat="portrait"><div class="label"><b>Evening Portrait</b><span>Portrait · Studio</span></div></div>
+      <div class="shot g6" data-cat="wedding"><div class="label"><b>Desert Ceremony</b><span>Wedding · Arizona</span></div></div>
+      <div class="shot g7" data-cat="travel"><div class="label"><b>Harbour Dawn</b><span>Travel · Maine</span></div></div>
+      <div class="shot g8" data-cat="portrait"><div class="label"><b>Red Series</b><span>Portrait · Editorial</span></div></div>
+      <div class="shot g9" data-cat="wedding"><div class="label"><b>City Hall</b><span>Wedding · New York</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <h2>About Maya</h2>
+    <p class="sub">Eight years behind the camera, and still happiest in the ten minutes before sunset.</p>
+    <div class="about">
+      <div class="frame" aria-hidden="true">M</div>
+      <div>
+        <p><b>Based in Portland, travelling anywhere.</b> I shoot weddings, portraits and editorial work for people who want photographs that feel like the day actually felt.</p>
+        <p>My approach is simple: light first, direction second, and never more posing than a session needs. You get a calm photographer, a fast turnaround, and a gallery you will actually open again.</p>
+        <div class="stats">
+          <div><b>120+</b><span>Weddings</span></div>
+          <div><b>8 yrs</b><span>Experience</span></div>
+          <div><b>40+</b><span>Magazine features</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="contact" id="contact">
+      <h2>Book a session</h2>
+      <p>Tell me about your day — date, place, and what matters most to you. I reply within one business day.</p>
+      <form id="contactForm" novalidate>
+        <input type="text" id="name" placeholder="Your name" aria-label="Your name">
+        <input type="email" id="email" placeholder="Email address" aria-label="Email address">
+        <textarea id="details" placeholder="Tell me about your shoot (date, location, style)..." aria-label="Shoot details"></textarea>
+        <button class="btn" type="submit">Send enquiry</button>
+      </form>
+      <div class="msg" id="formMsg" role="status"></div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Maya Chen Photography · Instagram · Pinterest · hello@mayachen.example</footer>
+
+<script>
+  // Gallery filter
+  var buttons = document.querySelectorAll('.filters button');
+  var shots = document.querySelectorAll('#gallery .shot');
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      buttons.forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      var f = btn.getAttribute('data-filter');
+      shots.forEach(function (s) {
+        s.style.display = (f === 'all' || s.getAttribute('data-cat') === f) ? 'flex' : 'none';
+      });
+    });
+  });
+
+  // Contact form validation
+  document.getElementById('contactForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('name').value.trim();
+    var email = document.getElementById('email').value.trim();
+    var details = document.getElementById('details').value.trim();
+    var msg = document.getElementById('formMsg');
+    var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+    if (name.length < 2) { msg.textContent = 'Please tell me your name.'; msg.style.color = '#fca5a5'; return; }
+    if (!emailOk) { msg.textContent = 'Please enter a valid email address.'; msg.style.color = '#fca5a5'; return; }
+    if (details.length < 10) { msg.textContent = 'Please add a few words about your shoot (date, location, style).'; msg.style.color = '#fca5a5'; return; }
+    msg.textContent = 'Thank you, ' + name + '! Your enquiry is sent — I will reply within one business day.';
+    msg.style.color = '#86efac';
+    document.getElementById('contactForm').reset();
+  });
+</script>
+</body>
+</html>

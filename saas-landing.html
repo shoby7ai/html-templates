@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flowdesk — Run your team in one place</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--ink:#0f172a;--muted:#475569;--accent:#4f46e5;--accent2:#06b6d4;--bg:#f8fafc;--card:#ffffff;--line:#e2e8f0}
+  body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+  .logo{font-weight:800;font-size:22px;color:var(--accent)}
+  .logo span{color:var(--accent2)}
+  .navlinks{display:flex;gap:28px;align-items:center}
+  .navlinks a{font-size:15px;color:var(--muted)}
+  .btn{display:inline-block;background:var(--accent);color:#fff;padding:11px 24px;border-radius:10px;font-weight:600;border:0;cursor:pointer;font-size:15px}
+  .btn:hover{background:#4338ca}
+  .btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+  .hero{padding:84px 0 64px;text-align:center;background:linear-gradient(180deg,#eef2ff,transparent)}
+  .hero h1{font-size:clamp(32px,5vw,56px);line-height:1.12;letter-spacing:-1px}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero p{max-width:620px;margin:18px auto 28px;color:var(--muted);font-size:18px}
+  .hero .cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .hero small{display:block;margin-top:16px;color:var(--muted)}
+  .shot{margin:48px auto 0;max-width:860px;background:var(--ink);border-radius:16px;padding:14px;box-shadow:0 24px 60px rgba(15,23,42,.25)}
+  .shot .bar{display:flex;gap:6px;padding:4px 4px 12px}
+  .shot .bar i{width:11px;height:11px;border-radius:50%;background:#334155;display:block}
+  .shot .bar i:first-child{background:#f87171}.shot .bar i:nth-child(2){background:#fbbf24}.shot .bar i:nth-child(3){background:#34d399}
+  .shot .panel{background:#1e293b;border-radius:10px;padding:22px;color:#e2e8f0;text-align:left}
+  .shot .row{display:flex;justify-content:space-between;border-bottom:1px solid #334155;padding:12px 4px;font-size:14px}
+  .shot .row:last-child{border:0}
+  .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600}
+  .pill.green{background:#064e3b;color:#6ee7b7}.pill.amber{background:#451a03;color:#fcd34d}.pill.blue{background:#1e3a8a;color:#93c5fd}
+  section{padding:72px 0}
+  h2{text-align:center;font-size:clamp(26px,3.4vw,36px);letter-spacing:-.5px}
+  .sub{text-align:center;color:var(--muted);max-width:560px;margin:12px auto 40px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px}
+  .card .icon{width:46px;height:46px;border-radius:12px;background:#eef2ff;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+  .card h3{font-size:18px;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:15px}
+  .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+  .plan{background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px;display:flex;flex-direction:column}
+  .plan.hot{border:2px solid var(--accent);position:relative}
+  .plan.hot::after{content:"Most popular";position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px}
+  .plan .price{font-size:40px;font-weight:800;margin:10px 0}
+  .plan .price span{font-size:15px;color:var(--muted);font-weight:400}
+  .plan ul{list-style:none;margin:18px 0 24px;flex:1}
+  .plan li{padding:7px 0;color:var(--muted);font-size:15px}
+  .plan li::before{content:"✓ ";color:var(--accent);font-weight:700}
+  .faq{max-width:720px;margin:0 auto}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:12px}
+  .faq summary{font-weight:600;cursor:pointer;font-size:16px}
+  .faq p{color:var(--muted);margin-top:10px;font-size:15px}
+  .signup{background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:20px;padding:56px 30px;text-align:center;color:#fff}
+  .signup h2{color:#fff}
+  .signup p{opacity:.92;margin:10px 0 26px}
+  .signup form{display:flex;gap:10px;max-width:520px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+  .signup input{flex:1;min-width:220px;padding:13px 16px;border-radius:10px;border:0;font-size:15px}
+  .signup .btn{background:#0f172a}
+  .signup .btn:hover{background:#1e293b}
+  .msg{margin-top:14px;font-weight:600;min-height:22px}
+  footer{padding:32px 0;color:var(--muted);font-size:14px;text-align:center;border-top:1px solid var(--line)}
+  @media(max-width:760px){.grid3,.pricing{grid-template-columns:1fr}.navlinks a:not(.btn){display:none}.hero{padding:56px 0 44px}section{padding:52px 0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#">Flowdesk<span>.</span></a>
+      <div class="navlinks">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn" href="#signup">Start free</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Run your whole team<br>in <em>one calm place</em></h1>
+    <p>Flowdesk brings tasks, docs and chats together, so small teams stop losing work across five apps and start shipping on time.</p>
+    <div class="cta-row">
+      <a class="btn" href="#signup">Start free — no card needed</a>
+      <a class="btn ghost" href="#features">See how it works</a>
+    </div>
+    <small>Free for up to 5 teammates · Cancel anytime</small>
+    <div class="shot">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <div class="panel">
+        <div class="row"><span><strong>Website redesign</strong> — due Friday</span><span class="pill green">On track</span></div>
+        <div class="row"><span><strong>Launch checklist</strong> — 9 of 12 done</span><span class="pill blue">In progress</span></div>
+        <div class="row"><span><strong>Q1 planning doc</strong> — waiting on review</span><span class="pill amber">Needs review</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <h2>Everything your team needs, nothing it doesn't</h2>
+    <p class="sub">Built for teams of 2 to 50 who want clarity without the enterprise bloat.</p>
+    <div class="grid3">
+      <div class="card">
+        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+        <h3>Tasks that stay visible</h3>
+        <p>Every task has an owner, a due date and a status. Nothing slips through the cracks again.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg></div>
+        <h3>Docs next to the work</h3>
+        <p>Briefs, notes and specs live beside the tasks they belong to — no more hunting through folders.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+        <h3>Chat where decisions happen</h3>
+        <p>Discuss a task right on the task. Decisions stay attached to the work, not lost in a chat thread.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <h2>Simple pricing that grows with you</h2>
+    <p class="sub">Start free. Upgrade when your team does. No hidden fees, ever.</p>
+    <div class="pricing">
+      <div class="plan">
+        <h3>Starter</h3>
+        <div class="price">$0<span>/month</span></div>
+        <p style="color:var(--muted);font-size:15px">For small teams getting organised.</p>
+        <ul><li>Up to 5 teammates</li><li>Unlimited tasks</li><li>Core docs</li></ul>
+        <a class="btn ghost" href="#signup" style="text-align:center">Start free</a>
+      </div>
+      <div class="plan hot">
+        <h3>Growth</h3>
+        <div class="price">$12<span>/user /month</span></div>
+        <p style="color:var(--muted);font-size:15px">For teams shipping every week.</p>
+        <ul><li>Unlimited teammates</li><li>Automations &amp; reports</li><li>Priority support</li><li>Guest access</li></ul>
+        <a class="btn" href="#signup" style="text-align:center">Start 14-day trial</a>
+      </div>
+      <div class="plan">
+        <h3>Scale</h3>
+        <div class="price">$24<span>/user /month</span></div>
+        <p style="color:var(--muted);font-size:15px">For companies that need control.</p>
+        <ul><li>Everything in Growth</li><li>SSO &amp; audit log</li><li>Custom roles</li><li>Dedicated manager</li></ul>
+        <a class="btn ghost" href="#signup" style="text-align:center">Talk to sales</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Frequently asked questions</h2>
+    <p class="sub">Anything else? Write to hello@flowdesk.example and a human replies within a day.</p>
+    <div class="faq">
+      <details><summary>Is the free plan really free?</summary><p>Yes. Up to 5 teammates, unlimited tasks, forever. We only charge when you need automations, reports or more seats.</p></details>
+      <details><summary>Can I import from my current tool?</summary><p>Yes — one-click importers for the most common tools, plus CSV import for anything else. Most teams finish in under an hour.</p></details>
+      <details><summary>Do you offer refunds?</summary><p>Paid plans come with a 30-day money-back guarantee, no questions asked.</p></details>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="signup" id="signup">
+      <h2>Try Flowdesk free for 14 days</h2>
+      <p>Set up your workspace in under two minutes. No credit card required.</p>
+      <form id="signupForm" novalidate>
+        <input type="email" id="email" placeholder="Work email address" aria-label="Work email address">
+        <button class="btn" type="submit">Get started</button>
+      </form>
+      <div class="msg" id="formMsg" role="status"></div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Flowdesk. All rights reserved. · Privacy · Terms</footer>
+
+<script>
+  document.getElementById('signupForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = document.getElementById('email');
+    var msg = document.getElementById('formMsg');
+    var value = email.value.trim();
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+    if (!ok) {
+      msg.textContent = 'Please enter a valid work email address.';
+      msg.style.color = '#fecaca';
+      email.focus();
+      return;
+    }
+    msg.textContent = 'Thanks! Your workspace link is on its way to ' + value + '.';
+    msg.style.color = '#bbf7d0';
+    email.value = '';
+  });
+</script>
+</body>
+</html>
